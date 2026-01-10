@@ -31,7 +31,7 @@ jobs:
     - name: Test
           # Adicionamos as variáveis que o seu código database/db.go espera
       env:
-        DB_HOST: localhost # No GitHub Actions, o serviço do docker-compose fica em localhost
+        DB_HOST: 127.0.0.1
         DB_USER: root
         DB_PASSWORD: root
         DB_NAME: root
