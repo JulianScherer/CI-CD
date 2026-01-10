@@ -29,11 +29,11 @@ jobs:
       run: sleep 10
 
     - name: Test
-          # Adicionamos as variáveis que o seu código database/db.go espera
       env:
-        DB_HOST: 127.0.0.1
-        DB_USER: root
-        DB_PASSWORD: root
-        DB_NAME: root
-        DB_PORT: 5432
+        # Puxando os dados de forma segura do cofre do GitHub
+        DB_HOST: ${{ secrets.DB_HOST }}
+        DB_USER: ${{ secrets.DB_USER }}
+        DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        DB_NAME: ${{ secrets.DB_NAME }}
+        DB_PORT: ${{ secrets.DB_PORT }}
       run: go test -v main_test.go
